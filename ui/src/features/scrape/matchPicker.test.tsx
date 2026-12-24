@@ -10,7 +10,7 @@ import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { setCatalogueLanguage } from "../../i18n/catalog";
+import { applyLanguage } from "../../i18n/language";
 import { restoreLayout, stubLayout } from "../../test/layout";
 import { restorePlatform, stubPlatform } from "../../test/platform";
 import { handleEscape } from "../shell/escStack";
@@ -149,11 +149,11 @@ describe("the match picker", () => {
   });
 
   it("says the same in French", async () => {
-    setCatalogueLanguage("fr");
+    await applyLanguage("fr");
     try {
       setScrapeBackend(createSyntheticScrapeBackend({ folderStep: () => true }));
       renderPicker();
-      const card = await screen.findByRole("region", { name: "Ce qui va changer" });
+      const card = await screen.findByRole("region", { name: "Modifications prévues" });
       expect(
         await within(card).findByText(
           "Un dossier propre au film est créé et le fichier y est déplacé d’abord, puis le NFO et les illustrations y sont écrits",
@@ -161,7 +161,7 @@ describe("the match picker", () => {
       ).toBeInTheDocument();
       expect(within(card).queryByText(/au prochain renommage/)).toBeNull();
     } finally {
-      setCatalogueLanguage("en");
+      await applyLanguage("en");
     }
   });
 

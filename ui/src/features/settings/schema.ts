@@ -14,8 +14,9 @@
 
 import { t, tList } from "../../i18n/catalog";
 import type { MessageKey } from "../../i18n/catalog";
-import { LANGUAGE_SYSTEM } from "../../i18n/language";
 import { LOCALE_SYSTEM, defaultSizeBase } from "../../i18n/locale";
+import { LANGUAGE_NAMES } from "../../i18n/language";
+import { PALETTES } from "./palettes";
 import type { TextFormat } from "./textFormats";
 import {
   DEFAULT_PREFERRED_SOURCE,
@@ -342,6 +343,7 @@ export const LANGUAGES: readonly ChoiceOption[] = [
   { value: "nl", label: "Nederlands" },
   { value: "sv", label: "Svenska" },
   { value: "pl", label: "Polski" },
+  { value: "az", label: "Azərbaycanca" },
   { value: "tr", label: "Türkçe" },
   { value: "ru", label: "Русский" },
   { value: "ja", label: "日本語" },
@@ -364,6 +366,7 @@ export const COUNTRIES: readonly ChoiceOption[] = [
   ["NL", "Netherlands"],
   ["SE", "Sweden"],
   ["PL", "Poland"],
+  ["AZ", "Azerbaijan"],
   ["TR", "Türkiye"],
   ["RU", "Russia"],
   ["JP", "Japan"],
@@ -383,6 +386,7 @@ const REGIONS: readonly ChoiceOption[] = [
   { value: "nl-NL", label: "Nederlands (Nederland)" },
   { value: "sv-SE", label: "Svenska (Sverige)" },
   { value: "pl-PL", label: "Polski (Polska)" },
+  { value: "az-AZ", label: "Azərbaycanca (Azərbaycan)" },
   { value: "tr-TR", label: "Türkçe (Türkiye)" },
   { value: "ru-RU", label: "Русский (Россия)" },
   { value: "ja-JP", label: "日本語 (日本)" },
@@ -391,16 +395,14 @@ const REGIONS: readonly ChoiceOption[] = [
 ];
 
 /** The regional-format choices: follow the system first, then each region. */
-function localeOptions(): readonly ChoiceOption[] {
+export function localeOptions(): readonly ChoiceOption[] {
   return [...translatedOptions("general.locale", [LOCALE_SYSTEM]), ...REGIONS];
 }
 
-/** The interface languages, each named in its own language, after Match system. */
-function languageOptions(): readonly ChoiceOption[] {
+export function interfaceOptions(): readonly ChoiceOption[] {
   return [
-    ...translatedOptions("general.language", [LANGUAGE_SYSTEM]),
-    { value: "en", label: "English" },
-    { value: "fr", label: "Français" },
+    ...translatedOptions("general.language", [LOCALE_SYSTEM]),
+    ...Object.entries(LANGUAGE_NAMES).map(([value, label]) => ({ value, label })),
   ];
 }
 
@@ -410,6 +412,15 @@ const ALL_SETTINGS: readonly SettingDef[] = [
     "general",
     { type: "choice", options: translatedOptions("appearance.theme", ["system", "dark", "light"]) },
     "dark",
+  ),
+  setting(
+    "appearance.palette",
+    "general",
+    {
+      type: "choice",
+      options: translatedOptions("appearance.palette", PALETTES),
+    },
+    "premiere",
   ),
   setting(
     "appearance.motion",
@@ -429,8 +440,8 @@ const ALL_SETTINGS: readonly SettingDef[] = [
   setting(
     "general.language",
     "general",
-    { type: "choice", options: languageOptions() },
-    LANGUAGE_SYSTEM,
+    { type: "choice", options: interfaceOptions() },
+    LOCALE_SYSTEM,
   ),
   setting("general.locale", "general", { type: "choice", options: localeOptions() }, LOCALE_SYSTEM),
   setting("general.check-updates", "general", { type: "toggle" }, true),

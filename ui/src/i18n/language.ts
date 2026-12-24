@@ -1,67 +1,97 @@
-/** The interface languages that have a message catalogue. */
-export const LANGUAGES = ["en", "fr"] as const;
-export type Language = (typeof LANGUAGES)[number];
+import { create } from "zustand";
 
-/** The language preference that follows the operating system. */
-export const LANGUAGE_SYSTEM = "system";
+import type { MessageKey } from "./catalog";
 
-/** Used when the system language has no catalogue. */
-export const FALLBACK_LANGUAGE: Language = "en";
+/** Only register complete catalogues. The English fallback ships with the shell. */
+export const LANGUAGE_NAMES = {
+  en: "English",
+  de: "Deutsch",
+  es: "Español",
+  fr: "Français",
+  az: "Azərbaycanca",
+  it: "Italiano",
+  tr: "Türkçe",
+  pt: "Português (Brasil)",
+} as const;
+export type InterfaceLanguage = keyof typeof LANGUAGE_NAMES;
+type Translation = Exclude<InterfaceLanguage, "en">;
+type Catalogue = Readonly<Partial<Record<MessageKey, string>>>;
 
-/**
- * The language preference kept in local storage so the next start loads the right catalogue
- * before the settings file has been read (the catalogue is chosen once, when the page loads).
- * The settings stay the source of truth and overwrite it once loaded.
- */
-export const LANGUAGE_KEY = "cv.language";
+const loaders = {
+  de: () => import("./messages/de"),
+  es: () => import("./messages/es"),
+  fr: () => import("./messages/fr"),
+  az: () => import("./messages/az"),
+  it: () => import("./messages/it"),
+  tr: () => import("./messages/tr"),
+  pt: () => import("./messages/pt"),
+} satisfies Record<Translation, () => Promise<{ default: Catalogue }>>;
 
-/** Whether `value` is a language that has a catalogue. */
-export function isLanguage(value: unknown): value is Language {
-  return typeof value === "string" && (LANGUAGES as readonly string[]).includes(value);
+function preferredLanguages(): readonly string[] {
+  return typeof navigator === "undefined"
+    ? []
+    : [...(navigator.languages ?? []), navigator.language];
 }
 
-/** The first system language (BCP 47 tags, most wanted first) that has a catalogue. */
-function systemLanguage(tags: readonly string[]): Language {
-  for (const tag of tags) {
-    const primary = tag.trim().toLowerCase().split(/[-_]/)[0];
-    if (isLanguage(primary)) return primary;
-  }
-  return FALLBACK_LANGUAGE;
-}
-
-/** The tags the webview reports for the operating system. */
-function navigatorLanguages(): readonly string[] {
-  if (typeof navigator === "undefined") return [];
-  return [...(navigator.languages ?? []), navigator.language].filter(
-    (tag): tag is string => typeof tag === "string" && tag !== "",
-  );
-}
-
-/** The catalogue language for a stored preference: `system`, or a language code. */
 export function resolveLanguage(
   preference: string,
-  systemTags: readonly string[] = navigatorLanguages(),
-): Language {
-  return isLanguage(preference) ? preference : systemLanguage(systemTags);
+  languages: readonly string[] = preferredLanguages(),
+): InterfaceLanguage {
+  for (const tag of preference === "system" ? languages : [preference]) {
+    try {
+      const { language } = new Intl.Locale(tag);
+      if (Object.hasOwn(LANGUAGE_NAMES, language)) return language as InterfaceLanguage;
+    } catch {
+      // Some webviews return malformed or empty tags. Try the next reported language.
+    }
+  }
+  return "en";
 }
 
-/** The preference saved by the last session, or `system` on a first start or without storage. */
-export function readLanguagePreference(): string {
-  try {
-    const value = window.localStorage.getItem(LANGUAGE_KEY);
-    return value !== null && (value === LANGUAGE_SYSTEM || isLanguage(value))
-      ? value
-      : LANGUAGE_SYSTEM;
-  } catch {
-    return LANGUAGE_SYSTEM;
-  }
+interface LanguageState {
+  language: InterfaceLanguage;
+  messages: Catalogue;
+  plurals: Intl.PluralRules;
+  failed: Translation | null;
 }
 
-/** Remembers the preference for the next start. Storage that refuses the write is ignored. */
-export function saveLanguagePreference(preference: string): void {
-  try {
-    window.localStorage.setItem(LANGUAGE_KEY, preference);
-  } catch {
-    // Without storage the next start follows the system language until the settings load.
+export const useInterfaceLanguage = create<LanguageState>(() => ({
+  language: "en",
+  messages: {},
+  plurals: new Intl.PluralRules("en"),
+  failed: null,
+}));
+
+let generation = 0;
+
+/** Resolve the newest choice only. A failed chunk must never prevent startup. */
+export async function applyLanguage(
+  preference: string,
+  load = (language: Translation) => loaders[language](),
+) {
+  const request = ++generation;
+  const desired = resolveLanguage(preference);
+  const active = useInterfaceLanguage.getState();
+  if (active.language === desired && !active.failed) {
+    if (typeof document !== "undefined") document.documentElement.lang = desired;
+    return;
   }
+  let messages: Catalogue = {};
+  let failed: Translation | null = null;
+  if (desired !== "en") {
+    try {
+      messages = (await load(desired)).default;
+    } catch {
+      failed = desired;
+    }
+  }
+  if (request !== generation) return;
+  const language = failed === null ? desired : "en";
+  if (typeof document !== "undefined") document.documentElement.lang = language;
+  useInterfaceLanguage.setState({
+    language,
+    messages,
+    failed,
+    plurals: new Intl.PluralRules(language),
+  });
 }

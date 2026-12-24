@@ -6,7 +6,7 @@
 
 [English](README.en.md) · **Français**
 
-> CineVault FR est un fork indépendant de [CineVault](https://github.com/mustafayevt/CineVault) par mustafayevt (Apache-2.0), avec une interface en français et une étape « dossier » lors du Scrape.
+> CineVault FR est un fork indépendant de [CineVault](https://github.com/mustafayevt/CineVault) par mustafayevt (Apache-2.0), avec une étape « dossier » lors du Scrape.
 
 **Un gestionnaire de bibliothèque de bureau rapide, gratuit et open source pour vos films et séries, pour Windows et Linux (bêta).**
 
@@ -29,20 +29,24 @@
 - **Séries.** Pages de série, de saison et d'épisode, avec les épisodes manquants ou pas encore diffusés, les spéciaux et les illustrations de saison.
 - **Notes côte à côte.** TMDB et IMDb sans clé, plus Rotten Tomatoes, Metacritic, Letterboxd et Trakt avec votre propre clé gratuite OMDb ou MDBList.
 - **Recherche au fil de la frappe.** Tapez dans la zone de recherche : les titres correspondants apparaissent aussitôt, regroupés, avec vos recherches récentes et « Voir tous les résultats ». La ponctuation, les espaces, les accents et les petites fautes de frappe n'ont pas d'importance ; les noms de release désordonnés correspondent quand même, avec un score de confiance pour chaque candidat.
+- **Vues enregistrées et état de la bibliothèque.** Combinez des filtres, épinglez une recherche avec sa mise en page et ouvrez-la depuis la barre latérale. L'état de la bibliothèque compte les fichiers, illustrations, synopsis et sous-titres manquants sur toute la bibliothèque. Choisissez un compteur pour passer ces titres en revue.
+- **Sous-titres sur le bureau.** Reliez un compte OpenSubtitles.com personnel et sa clé d'API dans Paramètres › Fournisseurs. Ouvrez un film ou un épisode, inspectez les pistes et choisissez une langue de sous-titres, les dialogues forcés ou les sous-titres pour malentendants. Vérifiez le nom du fichier, puis téléchargez un SRT à côté de la vidéo. Voir [Téléchargement de sous-titres](docs/subtitles.md) pour le quota, la confidentialité et la sécurité des fichiers.
 - **Une bibliothèque à votre façon.** Une grille d'affiches de la taille de votre choix, ou un tableau avec une colonne Étape dont les colonnes se déplacent et se redimensionnent. Le filtre « À corriger » liste les titres sans affiche, sans fanart, sans logo clear ou sans synopsis, ou pas encore scrapés, pour les corriger d'un coup.
 - **Copies d'un film.** Si le même film est deux fois dans la bibliothèque (par exemple un téléchargement 4K et un 1080p), le filtre Copies les liste, la page du film a un onglet par copie, Comparer les met côte à côte en marquant la meilleure valeur de chaque ligne, et « Garder celle-ci » supprime l'autre comme le fait toujours Supprimer. « Garder les deux » n'y touche pas, et Renommer donne à chacune son propre nom, par exemple `- 2160p` et `- 1080p`.
 - **Détails HDR.** La carte Technique indique le format HDR exact (profil Dolby Vision, HDR10+, HDR10, HLG), ainsi que l'audio et les détails du fichier lus dans le fichier.
 - **Disques et déplacements sûrs.** Espace libre par disque et « Déplacer vers un autre disque » : copie, vérification, et seulement ensuite les originaux partent à la Corbeille (la corbeille de Linux). « Scanner ce dossier » et « Scanner à nouveau » lisent un dossier de bibliothèque ou un titre au lieu de tous les disques, et un scan compte en titres avec le temps restant.
 - **Fichiers supprimés comme vous le voulez.** Supprimer envoie un titre à la Corbeille, dans un dossier de corbeille sur chaque disque ou dans un dossier de corbeille de votre choix, et l'ancienne corbeille peut être vidée automatiquement. Choisir « Supprimer définitivement » dans les paramètres fait effacer le titre par Supprimer, après un Oui ou Non qui liste ce qui part.
 - **Activité, Historique et Annuler.** Les renommages, déplacements, suppressions, changements d'illustrations et de correspondance sont listés dans l'Historique de la page Activité, chacun avec Annuler. Tout ce qui demande votre attention, comme un déplacement inachevé ou une clé d'API refusée, attend au-dessus dans « À traiter » avec sa solution.
+- **Titres manquants.** Passez en revue les épisodes et films manquants de toute la bibliothèque, filtrez par titre ou numéro d'épisode et voyez les sorties à venir par ordre de date. Un tiret dans la colonne Manquants veut dire que CineVault a besoin de plus d'informations. Cherchez une release ou ouvrez un brouillon de Liste de souhaits quand la correspondance est connue. La liste lit les métadonnées enregistrées. Actualisez les anciennes sagas de films pour recueillir les dates à venir.
 - **Collections.** Une collection apparaît d'elle-même dès que vous possédez au moins deux films d'une même série.
+- **Profils de release.** Classez les résultats par qualité, codecs, audio, taille et seeders. Examinez un pack de saison pour voir ce qu'il ajoute, ce qui fait doublon et ce qui manque encore. Relancez un indexeur en échec sans perdre les bons résultats.
 - **Transmission de la recherche de torrents.** Choisissez un titre dans les suggestions, cherchez ses releases depuis l'application, affinez-les par des mots de leurs noms (`remux atmos -x265`) et comparez chacune avec ce que vous avez, côte à côte ; pour une série, voyez quelles releases comblent vos épisodes manquants. CineVault transmet celle que vous choisissez à votre propre client torrent. Vous êtes responsable de ce que vous téléchargez et partagez.
 - **Liste de souhaits.** Ajoutez un film, une saison ou le prochain nouvel épisode d'une série avec la release voulue (résolution, source, HDR, fourchette de taille, seeders). CineVault la recherche à l'ouverture, affiche les nouvelles correspondances dans Torrents avec un compteur, et marque le titre comme terminé dès qu'une copie conforme à votre demande arrive. Un titre que vous avez déjà continue d'être vérifié, avec ce que vous possédez affiché sur son entrée. Rien n'est jamais envoyé automatiquement.
-- **Confort de bureau.** Thèmes clair et sombre qui suivent le système, zoom de 80 % à 150 %, combinaisons de touches pour les actions courantes et une ligne de commande `cinevault`.
+- **Confort de bureau.** Ctrl+K ouvre la palette de commandes. Choisissez l'anglais, l'azéri, le français, l'allemand, l'italien, le portugais brésilien, l'espagnol ou le turc. Cinq palettes de couleurs prennent en charge les modes clair et sombre, avec bascule selon le système, zoom de 80 % à 150 %, combinaisons de touches pour les actions courantes et une ligne de commande `cinevault`.
 - **Styles de nommage.** Un seul contrôle Style dans Paramètres › Nommage (Clean, Detailed, Media-server safe, Release info) remplit les modèles du dossier de film, du fichier de film et de l'épisode de série ; modifiez-les pour créer le vôtre. Les jetons de release conservent le groupe de release, les étiquettes et la qualité du nom du téléchargement. Le commutateur « Métadonnées uniquement » ne touche à aucun nom de fichier ni de dossier et n'écrit que les NFO et les illustrations ; « Renommer après le scraping » (désactivé par défaut) renomme un titre dès qu'il est scrapé lorsque ses nouveaux noms conviennent, avec Annuler. Chaque titre peut utiliser son titre original ou son titre localisé, et vous choisissez les noms de fichier de chaque type d'illustration (`poster.jpg`, `folder.jpg`, le nom du film devant, ou plusieurs à la fois).
 - **Confidentialité dès la conception.** Vous apportez vos propres clés de fournisseurs, conservées dans le magasin d'identifiants du système (le trousseau du système sous Linux). Pas de compte, pas de télémétrie.
 - **Dossier créé au Scrape (nouveau dans CineVault FR).** Pour un film « en vrac », un Scrape crée d'abord un dossier propre au film, y déplace le fichier, puis y écrit le NFO et les illustrations, avec Annuler. Le réglage « Créer un dossier pour les fichiers en vrac » est dans Paramètres › Nommage.
-- **Interface en français (nouveau dans CineVault FR).** Paramètres › Général › Langue de l'interface propose « Suivre le système » (par défaut), English et Français.
+- **Interface en français.** L'interface existe en huit langues, dont le français, grâce à la traduction de l'amont. La langue se choisit dans Paramètres › Apparence › Langue de l'interface (« Suivre le système » par défaut).
 
 ## Pour commencer
 
@@ -50,13 +54,15 @@
    - **Linux (bêta, 64 bits) :** Ubuntu 22.04 ou plus récent, Fedora 38 ou plus récent. L'AppImage demande FUSE 2 (`libfuse2t64` sous Ubuntu 24.04) : `chmod +x CineVault-x86_64.AppImage`, puis ouvrez-la ; elle se met à jour depuis l'application. Ou installez le `.deb` (`sudo apt install ./CineVault-amd64.deb`) ou le `.rpm` (`sudo dnf install ./CineVault-x86_64.rpm`). Si la fenêtre reste vide avec certains pilotes graphiques, lancez CineVault avec `WEBKIT_DISABLE_DMABUF_RENDERER=1`.
    - **macOS :** une version est prévue.
 2. **Ajoutez vos dossiers et une clé TMDB gratuite.** L'écran de premier lancement demande où sont vos films et séries, puis une [clé d'API TMDB](https://www.themoviedb.org/settings/api) (gratuite ; la seule clé nécessaire pour Scraper). Un dossier sur un NAS qui demande son propre nom d'utilisateur et mot de passe s'ajoute avec **Partage réseau…** à côté de **Ajouter un dossier…** ; CineVault garde le mot de passe dans le magasin d'identifiants de votre système.
-3. **Scanner, Scraper, Renommer.** Le scan démarre tout seul. Scrapez vos titres, vérifiez l'aperçu du renommage, appliquez. Tout peut être annulé depuis l'Historique.
+3. **Scanner, Scraper, Renommer.** Le scan démarre tout seul. Scrapez vos titres, vérifiez l'aperçu du renommage, appliquez. Consultez l'Historique pour les actions Annuler disponibles. Gardez une sauvegarde séparée de vos médias.
 
 ## Sauvegardes
 
-Votre bibliothèque, son Historique et tout ce dont Annuler a besoin se trouvent dans `library.db`, dans le dossier de données de CineVault (`%APPDATA%\CineVault` sous Windows, `~/.local/share/CineVault` sous Linux, le dossier `data` à côté d'une copie portable, ou le dossier choisi dans les Paramètres). Pendant que CineVault tourne, il en garde chaque jour une copie vérifiée dans le dossier `backups`, sous la forme `library-AAAA-MM-JJ.db`, et conserve les sept dernières. Si les sauvegardes échouent trois jours de suite, Activité vous le signale.
+Votre bibliothèque, son Historique et tout ce dont Annuler a besoin se trouvent dans `library.db`, dans le dossier de données de CineVault (`%APPDATA%\CineVault` sous Windows, `~/.local/share/CineVault` sous Linux, le dossier `data` à côté d'une copie portable, ou le dossier choisi dans les Paramètres). Par défaut, pendant que CineVault tourne, il en garde chaque jour une copie vérifiée dans le dossier `backups`, sous la forme `library-AAAA-MM-JJ.db`, et conserve les sept dernières. Si les sauvegardes échouent trois jours de suite, Activité vous le signale.
 
-Pour en restaurer une :
+Ouvrez **Paramètres › Sauvegardes › Gérer les sauvegardes** pour changer le calendrier ou la durée de conservation, faire une copie manuelle avec les préférences portables, ou essayer une restauration. Choisissez **Vérifier et comparer** pour tester une sauvegarde sur une base séparée et voir quels fichiers média manquent ou diffèrent en taille. Vérifiez la portée avant de planifier une restauration. Au redémarrage suivant, une copie de sécurité est faite avant d'appliquer le changement. Voir [Sauvegarde et récupération](docs/backups.md) pour les transferts chiffrés, la récupération en ligne de commande et les limites.
+
+Si l'application ne peut pas ouvrir la bibliothèque, vous pouvez aussi restaurer à la main une copie quotidienne.
 
 1. Quittez CineVault (ou arrêtez le serveur).
 2. Dans le dossier de données, renommez `library.db` en `library-before-restore.db`, et mettez de côté `library.db-wal` et `library.db-shm` s'ils existent.
@@ -129,7 +135,7 @@ L'application de bureau et le serveur peuvent partager un dossier de données, m
   </tr>
   <tr>
     <td width="50%" valign="top"><img src=".github/assets/first-run.png" alt="La configuration du premier lancement qui demande où sont les films et les séries"><br><sub>Premier lancement : ajoutez vos dossiers, puis vos propres clés de fournisseurs</sub></td>
-    <td width="50%" valign="top"></td>
+    <td width="50%" valign="top"><img src=".github/assets/gaps.png" alt="Titres manquants avec des épisodes manquants sélectionnés et des actions pour chercher ou ajouter à la Liste de souhaits"><br><sub>Titres manquants dans les sagas de films et les séries</sub></td>
   </tr>
 </table>
 

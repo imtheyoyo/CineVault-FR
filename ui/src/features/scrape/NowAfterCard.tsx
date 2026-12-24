@@ -18,20 +18,17 @@ function Row({
   now,
   after,
   warn = false,
-  wrap = false,
 }: {
   label: string;
   now: ReactNode;
   after: ReactNode;
   warn?: boolean;
-  /** The After text may take several lines (a sentence, not a name). */
-  wrap?: boolean;
 }) {
   return (
     <>
-      <dt className="text-text-muted">{label}</dt>
-      <dd className="m-0 min-w-0 truncate">{now}</dd>
-      <dd className={cx("m-0 min-w-0", !wrap && "truncate", warn && "text-warn")}>{after}</dd>
+      <dt className="text-text-muted [overflow-wrap:anywhere]">{label}</dt>
+      <dd className="m-0 min-w-0 [overflow-wrap:anywhere]">{now}</dd>
+      <dd className={cx("m-0 min-w-0 [overflow-wrap:anywhere]", warn && "text-warn")}>{after}</dd>
     </>
   );
 }
@@ -135,7 +132,6 @@ export function NowAfterCard({ subject, hit, sameMatch, folderStep = false }: No
             }
           />
           <Row
-            wrap={folderStep === true}
             label={t("matchPicker.compare.folder")}
             now={
               <span className="cv-selectable font-mono text-(length:--fs-12)">
