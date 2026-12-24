@@ -800,8 +800,8 @@
   "changelog.page.unreleased": "Prossimamente",
   "changelog.page.current": "Installato",
   "settings.metadata.nfo-artwork-urls.title": "Scrivi URL immagini",
-  "settings.library.folder-loose-files.title": "Create a folder for loose files when scraping",
-  "settings.library.folder-loose-files.description": "A movie whose file sits loose in a library folder, or in a folder shared with other movies, gets its own folder first when you Scrape it, so its NFO and artwork are written there. The file is moved, not renamed, and History can undo it.",
-  "settings.library.folder-loose-files.offByMetadataOnly": "Off while Metadata only is on, because no file is moved then.",
-  "settings.library.folder-loose-files.keywords": "loose files, folder, create folder, own folder, move, scrape, nfo, artwork, shared folder, library root"
+  "settings.library.folder-loose-files.title": "Crea una cartella per i file sparsi al recupero dati",
+  "settings.library.folder-loose-files.description": "Se il file di un film si trova direttamente in una cartella della libreria o in una cartella condivisa con altri film, al recupero dei dati viene prima creata una cartella dedicata. L’NFO e le immagini vengono salvati lì. Il file viene spostato, non rinominato, e puoi annullare dalla Cronologia.",
+  "settings.library.folder-loose-files.offByMetadataOnly": "Disattivato quando si usa «Solo metadati», perché in quel caso nessun file viene spostato.",
+  "settings.library.folder-loose-files.keywords": "file sparsi, cartella, crea cartella, cartella dedicata, sposta, recupero dati, nfo, immagini, cartella condivisa, cartella della libreria"
 }

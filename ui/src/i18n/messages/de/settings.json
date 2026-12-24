@@ -800,8 +800,8 @@
   "changelog.page.version": "Version {version}",
   "changelog.page.unreleased": "Demnächst",
   "changelog.page.current": "Installiert",
-  "settings.library.folder-loose-files.title": "Create a folder for loose files when scraping",
-  "settings.library.folder-loose-files.description": "A movie whose file sits loose in a library folder, or in a folder shared with other movies, gets its own folder first when you Scrape it, so its NFO and artwork are written there. The file is moved, not renamed, and History can undo it.",
-  "settings.library.folder-loose-files.offByMetadataOnly": "Off while Metadata only is on, because no file is moved then.",
-  "settings.library.folder-loose-files.keywords": "loose files, folder, create folder, own folder, move, scrape, nfo, artwork, shared folder, library root"
+  "settings.library.folder-loose-files.title": "Beim Abrufen einen Ordner für lose Dateien anlegen",
+  "settings.library.folder-loose-files.description": "Liegt die Datei eines Films lose im Bibliotheksordner oder in einem Ordner mit anderen Filmen, erhält der Film beim Abrufen zuerst einen eigenen Ordner. NFO und Bilder werden dort gespeichert. Die Datei wird verschoben, nicht umbenannt. Im Verlauf lässt sich das rückgängig machen.",
+  "settings.library.folder-loose-files.offByMetadataOnly": "Bei „Nur Metadaten“ deaktiviert, weil dann keine Dateien verschoben werden.",
+  "settings.library.folder-loose-files.keywords": "lose Dateien, Ordner, Ordner anlegen, eigener Ordner, verschieben, abrufen, nfo, Bilder, gemeinsamer Ordner, Bibliotheksordner"
 }

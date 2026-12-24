@@ -10,7 +10,7 @@ Settings without controls on the page SHALL follow the same storage rules as vis
 ## ADDED Requirements
 
 ### Requirement: Independent language and region preferences
-Appearance SHALL offer separate interface language (`general.language`) and regional format (`general.locale`) controls. The interface SHALL default to English and the region to the system's. Changing either SHALL leave metadata and subtitle preferences intact.
+Appearance SHALL offer separate interface language (`general.language`) and regional format (`general.locale`) controls. The interface SHALL default to the system's language, with English when CineVault does not have it, and the region to the system's. Changing either SHALL leave metadata and subtitle preferences intact.
 
 #### Scenario: Change only interface language
 - **WHEN** the user selects French in Appearance

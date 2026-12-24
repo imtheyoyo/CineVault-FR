@@ -11,7 +11,7 @@ What changed in each version of CineVault, newest first, in plain words. The app
 ### Changed
 
 - Links, the update channel and the update signing key now point to CineVault-FR (`imtheyoyo/CineVault-FR`).
-- The French interface now comes from the upstream translation, which covers eight languages. Choose it in Settings › General › Interface language.
+- The French interface now comes from the upstream translation, which covers eight languages. It follows the system language until you choose another in Settings › Appearance › Interface language.
 
 ## [2.0.0] - 2026-12-23
 

@@ -136,6 +136,6 @@
   "matchPicker.compare.folderLater": "bir sonraki yeniden adlandırmada",
   "matchPicker.compare.runtimeWarning": "Süre, dosyanızdan {minutes} dakika farklı",
   "matchPicker.compare.unknown": "–",
-  "scrapePage.change.folderCreated": "A folder of its own is created for this movie and the file moved into it first, then the NFO and artwork are written there",
-  "scrapePage.change.folderPending": "Checking…"
+  "scrapePage.change.folderCreated": "Önce bu film için ayrı bir klasör oluşturulur ve dosya oraya taşınır, ardından NFO ve görseller bu klasöre yazılır",
+  "scrapePage.change.folderPending": "Denetleniyor…"
 }

@@ -136,6 +136,6 @@
   "matchPicker.compare.folderLater": "bei nächster Umbenennung",
   "matchPicker.compare.runtimeWarning": "Die Laufzeit weicht um {minutes} Minuten von Ihrer Datei ab",
   "matchPicker.compare.unknown": "–",
-  "scrapePage.change.folderCreated": "A folder of its own is created for this movie and the file moved into it first, then the NFO and artwork are written there",
-  "scrapePage.change.folderPending": "Checking…"
+  "scrapePage.change.folderCreated": "Zuerst wird ein eigener Ordner für diesen Film angelegt und die Datei dorthin verschoben, dann werden NFO und Bilder dort gespeichert",
+  "scrapePage.change.folderPending": "Wird geprüft…"
 }

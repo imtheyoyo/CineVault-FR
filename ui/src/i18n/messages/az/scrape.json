@@ -136,6 +136,6 @@
   "matchPicker.compare.folderLater": "ad növbəti dəfə dəyişdiriləndə",
   "matchPicker.compare.runtimeWarning": "Müddət faylınızdakından {minutes} dəqiqə fərqlənir",
   "matchPicker.compare.unknown": "–",
-  "scrapePage.change.folderCreated": "A folder of its own is created for this movie and the file moved into it first, then the NFO and artwork are written there",
-  "scrapePage.change.folderPending": "Checking…"
+  "scrapePage.change.folderCreated": "Əvvəlcə bu film üçün ayrıca qovluq yaradılır və fayl ora köçürülür, sonra NFO və təsvirlər həmin qovluğa yazılır",
+  "scrapePage.change.folderPending": "Yoxlanılır…"
 }

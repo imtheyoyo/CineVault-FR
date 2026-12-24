@@ -800,8 +800,8 @@
   "changelog.page.version": "Versión {version}",
   "changelog.page.unreleased": "Próximamente",
   "changelog.page.current": "Instalado",
-  "settings.library.folder-loose-files.title": "Create a folder for loose files when scraping",
-  "settings.library.folder-loose-files.description": "A movie whose file sits loose in a library folder, or in a folder shared with other movies, gets its own folder first when you Scrape it, so its NFO and artwork are written there. The file is moved, not renamed, and History can undo it.",
-  "settings.library.folder-loose-files.offByMetadataOnly": "Off while Metadata only is on, because no file is moved then.",
-  "settings.library.folder-loose-files.keywords": "loose files, folder, create folder, own folder, move, scrape, nfo, artwork, shared folder, library root"
+  "settings.library.folder-loose-files.title": "Crear una carpeta para los archivos sueltos al obtener datos",
+  "settings.library.folder-loose-files.description": "Si el archivo de una película está suelto en una carpeta de la biblioteca o en una carpeta compartida con otras películas, al obtener sus datos se crea primero una carpeta propia. El NFO y las imágenes se guardan ahí. El archivo se mueve, pero no se renombra, y puedes deshacerlo desde Historial.",
+  "settings.library.folder-loose-files.offByMetadataOnly": "Desactivado cuando se usa «Solo metadatos», porque entonces no se mueve ningún archivo.",
+  "settings.library.folder-loose-files.keywords": "archivos sueltos, carpeta, crear carpeta, carpeta propia, mover, obtener datos, nfo, imágenes, carpeta compartida, carpeta de la biblioteca"
 }

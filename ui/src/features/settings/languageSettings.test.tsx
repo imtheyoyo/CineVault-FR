@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, expect, it } from "vitest";
+import { afterEach, expect, it, vi } from "vitest";
 
 import { t } from "../../i18n/catalog";
 import { applyLanguage } from "../../i18n/language";
@@ -30,6 +30,18 @@ it("uses saved preferences before showing the first screen", async () => {
   expect(screen.getByRole("heading", { name: "Apparence" })).toBeVisible();
 });
 
+it("follows a French system when no language was ever chosen", async () => {
+  vi.stubGlobal("navigator", { languages: ["fr-FR"], language: "fr-FR" });
+  try {
+    setSettingsBackend(createMemoryBackend({}));
+    useSettingsStore.setState({ values: {}, status: "idle" });
+    await prepareLanguage();
+    expect(document.documentElement.lang).toBe("fr");
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
+
 it("keeps UI language, metadata, subtitle naming and regional format independent", async () => {
   const user = userEvent.setup();
   const original = {
@@ -42,7 +54,7 @@ it("keeps UI language, metadata, subtitle naming and regional format independent
   useSettingsStore.setState({ values: original, status: "ready" });
   render(<Appearance />);
   const choice = screen.getByRole("combobox", { name: "Interface language" });
-  expect(choice).toHaveValue("en");
+  expect(choice).toHaveValue("system");
   await user.selectOptions(choice, "fr");
   await waitFor(() => expect(document.documentElement.lang).toBe("fr"));
   expect(screen.getByRole("combobox", { name: t("settings.general.locale.title") })).toHaveValue(
@@ -50,7 +62,7 @@ it("keeps UI language, metadata, subtitle naming and regional format independent
   );
   await settleSettingSaves();
   expect(backend.stored).toEqual({ ...original, "general.language": "fr" });
-  await user.selectOptions(choice, "en");
+  await user.selectOptions(choice, "system");
   await settleSettingSaves();
   expect(backend.stored).toEqual(original);
   expect(document.documentElement.lang).toBe("en");

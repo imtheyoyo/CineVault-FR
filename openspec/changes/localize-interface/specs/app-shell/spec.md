@@ -1,7 +1,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: Localisation-ready text
-Every user-facing string SHALL come from the string catalogue under `ui/src/i18n`, keyed by a stable id, with parameters and plural forms. The interface SHALL default to English and support Azerbaijani, French, German, Italian, Brazilian Portuguese, Spanish, Turkish and matching the system. It SHALL load translations on demand, use the selected language's plural rules and fall back to English for unavailable translations. Dates, times and numbers SHALL follow the regional format (`general.locale`, the system's by default). Every file size SHALL follow the size-units setting (`advanced.size-units`), which SHALL default to base 2 (KiB, MiB, GiB, as Explorer counts) on Windows and to base 10 (kB, MB, GB, as Finder counts) elsewhere.
+Every user-facing string SHALL come from the string catalogue under `ui/src/i18n`, keyed by a stable id, with parameters and plural forms. The interface SHALL match the system by default and support English, Azerbaijani, French, German, Italian, Brazilian Portuguese, Spanish and Turkish. It SHALL load translations on demand, use the selected language's plural rules and fall back to English for unavailable translations. Dates, times and numbers SHALL follow the regional format (`general.locale`, the system's by default). Every file size SHALL follow the size-units setting (`advanced.size-units`), which SHALL default to base 2 (KiB, MiB, GiB, as Explorer counts) on Windows and to base 10 (kB, MB, GB, as Finder counts) elsewhere.
 
 #### Scenario: Sizes match Explorer on Windows
 - **WHEN** the size units were never changed on Windows and a file holds 5,046,586,573 bytes

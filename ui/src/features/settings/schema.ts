@@ -437,7 +437,12 @@ const ALL_SETTINGS: readonly SettingDef[] = [
     { type: "number", min: 80, max: 150, step: 5, unit: "%" },
     100,
   ),
-  setting("general.language", "general", { type: "choice", options: interfaceOptions() }, "en"),
+  setting(
+    "general.language",
+    "general",
+    { type: "choice", options: interfaceOptions() },
+    LOCALE_SYSTEM,
+  ),
   setting("general.locale", "general", { type: "choice", options: localeOptions() }, LOCALE_SYSTEM),
   setting("general.check-updates", "general", { type: "toggle" }, true),
   setting(

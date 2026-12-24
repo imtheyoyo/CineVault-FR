@@ -46,7 +46,7 @@
 - **Naming styles.** One Style control in Settings › Naming (Clean, Detailed, Media-server safe, Release info) fills the movie folder, movie file and TV episode templates; edit any of them to make your own. Release tokens keep the release group, tags and quality from the download's name. A Metadata only switch leaves every file and folder name alone and only writes NFOs and artwork; Rename after Scrape (off by default) renames a title as soon as it is scraped when its new names fit, with Undo. Each title can use its original or its localized title, and the file names of every artwork type are yours to choose (`poster.jpg`, `folder.jpg`, the movie's name in front, or several at once).
 - **Private by design.** You bring your own provider keys, kept in the OS credential store (the system keyring on Linux). No account, no telemetry.
 - **Folder created on Scrape (new in CineVault FR).** For a loose movie file, Scrape first creates a folder for the movie, moves the file into it, then writes the NFO and artwork there, with Undo. The "Create a folder for loose files" setting is in Settings › Naming.
-- **French interface.** The interface comes in eight languages, French included, from the upstream translation. Choose it in Settings › General › Interface language (it follows the system by default).
+- **French interface.** The interface comes in eight languages, French included, from the upstream translation. Choose it in Settings › Appearance › Interface language (it follows the system by default).
 
 ## Getting started
 
