@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { setCatalogueLanguage } from "../../i18n/catalog";
+import { applyLanguage } from "../../i18n/language";
 import { ChangeCard } from "./CandidateDetails";
 import { NowAfterCard } from "./NowAfterCard";
 import { hitOfCandidate } from "./scrapeBackend";
@@ -69,7 +69,9 @@ const change = (folderStep: boolean | null) => (
   />
 );
 
-afterEach(() => setCatalogueLanguage("en"));
+afterEach(async () => {
+  await applyLanguage("en");
+});
 
 describe("the folder line of What will change", () => {
   it("says the folder stays until Rename for a movie that has its own folder", () => {
@@ -89,12 +91,10 @@ describe("the folder line of What will change", () => {
     expect(screen.queryByText(/stays as is/)).toBeNull();
   });
 
-  it("says each of the three in French", () => {
-    setCatalogueLanguage("fr");
+  it("says each of the three in French", async () => {
+    await applyLanguage("fr");
     const { rerender } = render(change(false));
-    expect(screen.getByTestId("change-folder")).toHaveTextContent(
-      "reste inchangé jusqu’au prochain renommage",
-    );
+    expect(screen.getByTestId("change-folder")).toHaveTextContent("inchangé jusqu’au renommage");
     rerender(change(true));
     expect(screen.getByTestId("change-folder")).toHaveTextContent(CREATED_FR);
     rerender(change(null));
@@ -113,15 +113,15 @@ describe("the Folder row of the Now and After comparison", () => {
     expect(within(region).getByText("at next Rename")).toBeInTheDocument();
   });
 
-  it("says the folder is made first for a loose movie, in English and in French", () => {
+  it("says the folder is made first for a loose movie, in English and in French", async () => {
     const { rerender } = render(card(true));
     const region = screen.getByRole("region", { name: "What will change" });
     expect(within(region).getByText(CREATED_EN)).toBeInTheDocument();
     expect(within(region).queryByText("at next Rename")).toBeNull();
-    setCatalogueLanguage("fr");
+    await applyLanguage("fr");
     rerender(card(true));
     expect(
-      within(screen.getByRole("region", { name: "Ce qui va changer" })).getByText(CREATED_FR),
+      within(screen.getByRole("region", { name: "Modifications prévues" })).getByText(CREATED_FR),
     ).toBeInTheDocument();
   });
 });

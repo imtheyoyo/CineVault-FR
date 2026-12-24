@@ -9,6 +9,7 @@ encore en **bêta**. Vos fichiers restent où ils sont ; CineVault n’utilise 
 
 - [Installation](#installation) : une seule commande pour Linux, Windows ou macOS
 - [Première visite](#première-visite) : mot de passe, dossiers, clé TMDB
+- [HTTPS avec un proxy inverse](#https-avec-un-proxy-inverse) pour le serveur autonome
 - [Utilisation au quotidien](#utilisation-au-quotidien) : démarrer, arrêter, mettre à jour, mot de passe oublié, journaux, désinstallation
 - [Installation manuelle](#installation-manuelle-avec-docker) avec `docker run` ou Docker Compose
 - [NAS](#nas-unraid-synology-truenas), [dossiers de bibliothèque sur un NAS](#dossiers-de-bibliothèque-sur-un-nas),
@@ -134,12 +135,78 @@ et, pour Docker, `CINEVAULT_DIR` (`~/cinevault` par défaut, `%USERPROFILE%\Cine
    à côté du dossier de données pour Docker).
 5. **Scannez.** MediaInfo et FFmpeg se téléchargent dans le dossier de données la première fois qu’on en a besoin.
 
-Gardez le serveur dans votre réseau domestique. Ne redirigez jamais son port vers Internet ; pour y accéder de
-l’extérieur, utilisez un VPN. Pour du HTTPS derrière un proxy inverse ou un tunnel, définissez `CINEVAULT_WEB_TRUST_PROXY` avec
-l’adresse du proxy (`127.0.0.1` pour un proxy sur le même ordinateur) : CineVault prend alors l’adresse du
-visiteur auprès du proxy et marque le cookie de connexion comme sécurisé. Tant que ce n’est pas défini, une requête
-qui passe par un proxy compte comme extérieure à votre réseau domestique ; la page d’accueil et **Forgot
-the password?** (« Mot de passe oublié ? », sur la page de connexion, en anglais) la refusent, et le journal le dit une fois.
+Gardez CineVault sur votre réseau domestique. Utilisez un VPN pour y accéder d’ailleurs. Ne laissez ni le port du
+serveur ni le proxy exposés sur Internet.
+
+## HTTPS avec un proxy inverse
+
+Ces étapes valent pour le serveur autonome. L’Accès navigateur de l’application de bureau utilise toujours la connexion
+directe et ignore les réglages de confiance du proxy. Définissez le premier mot de passe depuis votre réseau domestique
+avant de changer la façon d’accéder à CineVault.
+
+Utilisez un nom d’hôte dédié, à la racine du site, par exemple `cinevault.home.arpa`. Faites pointer votre entrée DNS
+locale vers le proxy. Utilisez pour ce nom un certificat d’une autorité en laquelle vos appareils ont confiance.
+Installez le certificat public de l’autorité sur chaque appareil si vous la gérez vous-même. Gardez la clé privée sur le proxy.
+
+1. **Limitez l’accès au serveur.** Avec nginx et un serveur Linux natif sur la même machine, lancez
+   `sudo systemctl edit cinevault-server` et ajoutez cette surcharge. Lancez ensuite `sudo systemctl daemon-reload`
+   et `sudo systemctl restart cinevault-server`.
+
+   ```ini
+   [Service]
+   Environment=CINEVAULT_WEB_BIND=127.0.0.1
+   Environment=CINEVAULT_WEB_TRUST_PROXY=127.0.0.1
+   ```
+
+   Avec un conteneur pour le proxy, mettez-le avec CineVault sur un réseau Docker privé, retirez les `ports` publiés de
+   CineVault et faites pointer le proxy vers `http://cinevault:8787`. Donnez au proxy une adresse stable sur ce réseau et
+   définissez `CINEVAULT_WEB_TRUST_PROXY` dans l’environnement de CineVault avec cette adresse exacte. Laissez CineVault
+   écouter sur son réseau de conteneur. Pour un proxy sur l’hôte et CineVault dans Docker, publiez `127.0.0.1:8787:8787`
+   et vérifiez l’adresse du pair que Docker présente au serveur : ce peut être la passerelle du pont. Ne lui faites
+   confiance que si le proxy est le seul moyen pour les clients d’atteindre ce port.
+
+2. **Terminez TLS sur le proxy.** Cet exemple nginx suppose que nginx est le seul proxy. Remplacez le nom et les chemins
+   des certificats par les vôtres. Transmettez l’hôte avec son port s’il n’est pas standard, écrasez les en-têtes de
+   transmission fournis par le client et laissez l’Origin du navigateur intact. Désactiver la mise en tampon garde la
+   progression des tâches en direct. La limite de corps laisse de la place pour l’envoi d’illustrations.
+
+   ```nginx
+   server {
+       listen 443 ssl;
+       server_name cinevault.home.arpa;
+       ssl_certificate /etc/nginx/tls/cinevault-fullchain.pem;
+       ssl_certificate_key /etc/nginx/tls/cinevault.key;
+       ssl_protocols TLSv1.2 TLSv1.3;
+       client_max_body_size 33m;
+
+       location / {
+           proxy_pass http://127.0.0.1:8787;
+           proxy_http_version 1.1;
+           proxy_set_header Host $http_host;
+           proxy_set_header X-Forwarded-Host $http_host;
+           proxy_set_header X-Forwarded-Proto $scheme;
+           proxy_set_header X-Forwarded-For $remote_addr;
+           proxy_set_header Connection "";
+           proxy_buffering off;
+           proxy_cache off;
+           proxy_read_timeout 90s;
+       }
+   }
+   ```
+
+   Vérifiez la configuration avec `sudo nginx -t` avant `sudo systemctl reload nginx`. Utilisez directement l’adresse
+   HTTPS. Configurez toute redirection HTTP sur le proxy.
+
+3. **Vérifiez la connexion.** Lancez `curl -fsS https://cinevault.home.arpa/healthz` depuis un client. Attendez-vous à un
+   HTTP 200 et à `"status":"ok"` une fois la bibliothèque ouverte. Vérifiez que la page de connexion n’affiche aucun
+   avertissement HTTP, que le cookie de session a l’attribut Secure, que la progression du scan se met à jour en direct
+   et que l’avance dans une vidéo lisible fonctionne. Laissez la vérification des certificats activée.
+
+Si l’installation ou la récupération du mot de passe demande d’utiliser votre réseau domestique, vérifiez le pair du
+socket et l’adresse client transmise par le proxy. Un proxy auquel on ne fait pas confiance compte comme extérieur au
+réseau domestique. `CINEVAULT_WEB_TRUST_PROXY` accepte des adresses IP ou des CIDR séparés par des virgules. Ne faites
+confiance qu’aux pairs de proxy que vous contrôlez, jamais à toutes les adresses ni à tout le réseau local des clients.
+Pour un 403 sur une commande, comparez l’hôte et le port du navigateur avec `X-Forwarded-Host`.
 
 ## Utilisation au quotidien
 
@@ -192,10 +259,18 @@ pour la bibliothèque MediaInfo), puis redémarrez CineVault. Avec Docker, le ch
 conteneur. Le canal de mise à jour et les réglages du lecteur, qu’un navigateur ne peut pas non plus modifier, ne signifient
 rien sur le serveur.
 
-**Sauvegardes quotidiennes.** Pendant qu’il tourne, CineVault conserve chaque jour une copie vérifiée de la bibliothèque dans le dossier
+**Sauvegardes quotidiennes.** Par défaut, CineVault conserve chaque jour une copie vérifiée de la bibliothèque dans le dossier
 `backups` du dossier de données (`/srv/cinevault/backups`, ou `backups` dans le dossier `data` de Docker),
 sous le nom `library-YYYY-MM-DD.db`, et garde les sept dernières. Si les sauvegardes échouent trois jours de suite, le
-centre de notifications le signale. Pour en restaurer une :
+centre de notifications le signale.
+
+Le propriétaire connecté peut ouvrir **Paramètres › Sauvegardes › Gérer les sauvegardes** pour régler la conservation,
+créer une copie manuelle avec les préférences portables ou vérifier un instantané par rapport aux fichiers actuels. Une
+restauration demande le mot de passe du propriétaire et s’exécute au redémarrage du serveur, qui fait d’abord une copie de
+sécurité. Changez la destination sur l’hôte. Voir [Sauvegarde et récupération](../docs/backups.md) pour les détails. Les
+identifiants et sessions du serveur restent séparés.
+
+Si le serveur ne démarre pas, restaurez un instantané quotidien à la main.
 
 1. Arrêtez CineVault : `sudo systemctl stop cinevault-server` ou `docker stop cinevault`.
 2. Dans le dossier de données, renommez `library.db` en `library-before-restore.db`, et mettez de côté

@@ -44,8 +44,8 @@ de couleurs en dur.
 
 ## Textes, dates, nombres et tailles
 
-- Pas d'anglais en dur dans l'enveloppe : écrivez `t("key", { param })` (depuis `src/i18n/catalog.ts`) et ajoutez le
-  message à `src/i18n/messages/en.ts`. Pluriels : `{count, plural, one {# job} other {# jobs}}`.
-- Affichez les dates, les heures, les nombres et les tailles de fichier avec `useFormat()` (ou `<FileSize bytes>`), jamais avec
-  `toLocaleString()` ni un objet `Intl` partagé. Ils suivent Paramètres › Général › Format régional et
-  Paramètres › Avancé › Unités de taille de fichier (base 10 : Go, base 2 : Gio).
+- Utilisez `t("key", { param })` depuis `src/i18n/catalog.ts`. Ajoutez chaque message au domaine concerné sous
+  `src/i18n/messages/en/` ainsi que ses traductions. Voir le [guide de traduction](src/i18n/README.md).
+- Formatez les dates, les heures, les nombres et les tailles de fichier avec `useFormat()` ou `<FileSize bytes>`. La langue
+  de l'interface et le format régional sont deux choix indépendants dans Paramètres › Apparence. La préférence d'unité de
+  taille décide toujours si une taille de fichier utilise la base 10 ou la base 2.
